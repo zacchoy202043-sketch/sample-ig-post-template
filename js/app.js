@@ -26,6 +26,7 @@ const els = {
   slideCountPill: document.getElementById('slideCountPill'),
   slideList: document.getElementById('slideList'),
   addSlideBtn: document.getElementById('addSlideBtn'),
+  addFullMediaBtn: document.getElementById('addFullMediaBtn'),
   autoAlternateBtn: document.getElementById('autoAlternateBtn'),
 
   stageSingle: document.getElementById('stageSingle'),
@@ -105,6 +106,7 @@ const els = {
   cardOpacityVal: document.getElementById('cardOpacityVal'),
 
   bgControlsGroup: document.getElementById('bgControlsGroup'),
+  slideBgColorField: document.getElementById('slideBgColorField'),
   slideBgColor: document.getElementById('slideBgColor'),
   slideBgColorHex: document.getElementById('slideBgColorHex'),
   slideBgSwatches: document.getElementById('slideBgSwatches'),
@@ -361,10 +363,13 @@ function renderThumbnails() {
 
     const excerpt = document.createElement('div');
     excerpt.className = 'thumb-excerpt';
-    excerpt.textContent =
-      slide.layout === 'cover'
-        ? footerTitle || '封面'
-        : (slide.bodyText || '').replace(/\s+/g, ' ').slice(0, 26) || '（空白內文）';
+    if (slide.layout === 'cover') {
+      excerpt.textContent = footerTitle || '封面';
+    } else if (slide.layout === 'full-media') {
+      excerpt.textContent = store.getMedia(slide.id)?.fileName || '全圖 / 影片區域';
+    } else {
+      excerpt.textContent = (slide.bodyText || '').replace(/\s+/g, ' ').slice(0, 26) || '（空白內文）';
+    }
 
     const actions = document.createElement('div');
     actions.className = 'thumb-actions';
@@ -556,8 +561,9 @@ function syncControls() {
   bindVideoControls(isVideo ? mediaObj.el : null);
 
   // Body controls
-  els.bodyControlsGroup.classList.toggle('hidden', isCover);
-  if (!isCover) {
+  const isFullMedia = slide.layout === 'full-media';
+  els.bodyControlsGroup.classList.toggle('hidden', isCover || isFullMedia);
+  if (!isCover && !isFullMedia) {
     if (document.activeElement !== els.bodyTextInput) {
       els.bodyTextInput.value = slide.bodyText || '';
     }
@@ -583,6 +589,7 @@ function syncControls() {
   // Block Color & Footer
   els.bgControlsGroup.classList.toggle('hidden', isCover);
   if (!isCover) {
+    els.slideBgColorField.classList.toggle('hidden', isFullMedia);
     els.slideBgColor.value = slide.bgColor || '#F6F5F5';
     els.slideBgColorHex.textContent = (slide.bgColor || '#F6F5F5').toUpperCase();
     markActiveSwatch(els.slideBgSwatches, slide.bgColor);
@@ -647,7 +654,7 @@ function handleMediaFile(file) {
     let colorMatched = false;
 
     vid.onloadeddata = () => {
-      if (!colorMatched && store.state.global.autoMatchColor !== false) {
+      if (!colorMatched && activeSlide.layout !== 'full-media' && store.state.global.autoMatchColor !== false) {
         colorMatched = true;
         applyMatchedColorForSlide(targetIndex, { type: 'video', el: vid }, true);
       }
@@ -681,7 +688,7 @@ function handleMediaFile(file) {
         height: img.naturalHeight,
       };
       store.setMedia(activeSlide.id, mediaObj);
-      if (store.state.global.autoMatchColor !== false) {
+      if (activeSlide.layout !== 'full-media' && store.state.global.autoMatchColor !== false) {
         applyMatchedColorForSlide(targetIndex, mediaObj, true);
       } else {
         showToast(`已載入圖片：${file.name}`);
@@ -781,6 +788,7 @@ function wireEvents() {
 
   // Left sidebar actions
   els.addSlideBtn.addEventListener('click', () => store.addSlide());
+  els.addFullMediaBtn.addEventListener('click', () => store.addFullMediaSlide());
   els.autoAlternateBtn.addEventListener('click', () => {
     store.applyAlternatingPattern();
     showToast('已套用「上圖下文 / 上文下圖」交錯排列');

@@ -51,7 +51,10 @@
         <div class="slide-list" id="slideList"></div>
 
         <div class="sidebar-footer">
-          <button type="button" class="btn btn-black btn-block" id="addSlideBtn">+ 新增頁面</button>
+          <div class="sidebar-add-row">
+            <button type="button" class="btn btn-black btn-block" id="addSlideBtn">+ 新增頁面</button>
+            <button type="button" class="btn btn-outline btn-block" id="addFullMediaBtn">+ 全圖頁</button>
+          </div>
           <button type="button" class="btn btn-outline btn-block btn-sm" id="autoAlternateBtn" title="將所有上圖下文 / 上文下圖頁面依序自動上下交錯">
             套用上下交錯
           </button>
@@ -200,6 +203,7 @@
                   <option value="media-top">上圖下文 (Media Top)</option>
                   <option value="media-bottom">上文下圖 (Media Bottom)</option>
                   <option value="framed-text">全文框頁 / 滿版底圖 (Framed Text)</option>
+                  <option value="full-media">全圖頁 (Full Image / Video)</option>
                   <option value="intro">引言大字頁 + 底部紋理 (Intro)</option>
                 </select>
               </div>
@@ -314,14 +318,14 @@
             </div>
           </section>
 
-          <!-- Section 5: Block Color (non-cover slides) -->
+          <!-- Section 5: Block Color & Footer (non-cover slides) -->
           <section class="accordion-section" id="bgControlsGroup" data-section="block-color">
             <button type="button" class="accordion-header" aria-expanded="true">
-              <span>BLOCK COLOR · 文字底色塊</span>
+              <span>BLOCK COLOR &amp; FOOTER · 底色與頁腳</span>
               <span class="chevron" aria-hidden="true">⌃</span>
             </button>
             <div class="accordion-body">
-              <div class="field">
+              <div class="field" id="slideBgColorField">
                 <div class="label-between">
                   <label>9 款固定品牌色</label>
                   <span class="mono-val" id="slideBgColorHex">#F6F5F5</span>

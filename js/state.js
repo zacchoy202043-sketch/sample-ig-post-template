@@ -1,5 +1,5 @@
 import { getContrastTextColor, pickRandomBrandColor } from './colorMatch.js';
-import { createDefaultState, getCoverTemplate, getNextSlideDefaults } from './defaults.js';
+import { createDefaultState, createFullMediaSlide, getCoverTemplate, getNextSlideDefaults } from './defaults.js';
 
 const STORAGE_KEY = 'sample_ig_template_v3';
 
@@ -126,7 +126,7 @@ class Store {
     prevHex = coverHex;
 
     this.state.slides = this.state.slides.map((s) => {
-      if (s.layout === 'cover') return s;
+      if (s.layout === 'cover' || s.layout === 'full-media') return s;
       const nextHex = pickRandomBrandColor(prevHex);
       prevHex = nextHex;
       return {
@@ -141,6 +141,15 @@ class Store {
   addSlide(afterIndex = this.state.slides.length - 1) {
     const insertIdx = Math.min(Math.max(1, afterIndex + 1), this.state.slides.length);
     const newSlide = getNextSlideDefaults(this.state.slides);
+    this.state.slides.splice(insertIdx, 0, newSlide);
+    this.state.activeIndex = insertIdx;
+    this.notify('structure');
+    return newSlide;
+  }
+
+  addFullMediaSlide(afterIndex = this.state.slides.length - 1) {
+    const insertIdx = Math.min(Math.max(1, afterIndex + 1), this.state.slides.length);
+    const newSlide = createFullMediaSlide();
     this.state.slides.splice(insertIdx, 0, newSlide);
     this.state.activeIndex = insertIdx;
     this.notify('structure');

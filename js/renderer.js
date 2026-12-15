@@ -188,6 +188,12 @@ export function renderSlideElement({
     return root;
   }
 
+  if (slide.layout === 'full-media') {
+    root.appendChild(buildMediaZone(slide, mediaObj, interactive));
+    root.appendChild(buildFooter(slide, index, total, footerTitle, mediaObj, coverTemplate));
+    return root;
+  }
+
   if (hasMediaZone(slide.layout)) {
     root.appendChild(buildMediaZone(slide, mediaObj, interactive));
   }

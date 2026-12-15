@@ -356,6 +356,12 @@ body {
   gap: 6px;
 }
 
+.sidebar-add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
 /* ================= CENTER STAGE ================= */
 .stage-area {
   background: var(--bg-app);
@@ -1181,6 +1187,13 @@ input[type='range']::-moz-range-thumb {
   left: 0;
   width: 1080px;
   height: 675px;
+}
+
+/* Full Media Layout */
+.slide-canvas.layout-full-media .slide-media-zone {
+  inset: 0;
+  width: 1080px;
+  height: 1350px;
 }
 
 /* Framed Text Layout */

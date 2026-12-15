@@ -337,6 +337,12 @@ export function renderSlideToCanvas(canvas, slide, index, total, globalState, fo
     ctx.fillRect(39, 36, 1001, 1277);
     drawBodyBlock(ctx, slide, 39 + 69, 36 + 68, 1001 - 138, 1277 - 178);
     drawFooter(ctx, slide, index, total, footerTitle, mediaObj, coverTemplate);
+    return;
+  }
+
+  if (slide.layout === 'full-media') {
+    drawMediaFramed(ctx, 0, 0, SLIDE_WIDTH, SLIDE_HEIGHT, mediaObj, slide);
+    drawFooter(ctx, slide, index, total, footerTitle, mediaObj, coverTemplate);
   }
 }
 

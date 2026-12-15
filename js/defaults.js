@@ -11,6 +11,7 @@ export const LAYOUT_LABELS = {
   'media-top': '上圖下文',
   'media-bottom': '上文下圖',
   'framed-text': '全文框頁',
+  'full-media': '全圖頁',
 };
 
 export const COVER_CATEGORIES = [
@@ -219,7 +220,32 @@ export function createDefaultState() {
 }
 
 export function hasMediaZone(layout) {
-  return layout === 'cover' || layout === 'media-top' || layout === 'media-bottom' || layout === 'framed-text';
+  return (
+    layout === 'cover' ||
+    layout === 'media-top' ||
+    layout === 'media-bottom' ||
+    layout === 'framed-text' ||
+    layout === 'full-media'
+  );
+}
+
+export function createFullMediaSlide() {
+  return {
+    id: `slide-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    layout: 'full-media',
+    bgColor: '#020309',
+    bodyText: '',
+    fontSize: 33,
+    lineHeight: 1.8,
+    textAlign: 'justify',
+    textColor: '#FFFFFF',
+    cardOpacity: 0.9,
+    footerTone: 'auto',
+    mediaFit: 'cover',
+    mediaZoom: 100,
+    mediaPosX: 50,
+    mediaPosY: 50,
+  };
 }
 
 export function getNextSlideDefaults(slides) {
@@ -258,7 +284,11 @@ export function getNextSlideDefaults(slides) {
 
 export function getFooterColors(slide, coverTemplate = COVER_TEMPLATES[0]) {
   if (slide.footerTone === 'light') {
-    return { numColor: '#F6F5F5', titleColor: '#F6F5F5', overMedia: slide.layout === 'media-bottom' };
+    return {
+      numColor: '#F6F5F5',
+      titleColor: '#F6F5F5',
+      overMedia: slide.layout === 'media-bottom' || slide.layout === 'full-media',
+    };
   }
   if (slide.footerTone === 'dark') {
     return { numColor: '#020309', titleColor: '#020309', overMedia: false };
@@ -271,7 +301,7 @@ export function getFooterColors(slide, coverTemplate = COVER_TEMPLATES[0]) {
     return { numColor: col, titleColor: col, overMedia: false };
   }
 
-  if (slide.layout === 'media-bottom') {
+  if (slide.layout === 'media-bottom' || slide.layout === 'full-media') {
     return { numColor: '#FFFFFF', titleColor: '#FFFFFF', overMedia: true };
   }
 
